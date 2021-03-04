@@ -16,8 +16,10 @@ You can find CII schemas (XSD!) at the CEF - Connecting Europe Facility Programm
 
 ## Constructing the bill
 
-Using the CII schemas and bitmarck's test bill you can construct a bill in Java by recreating the test bill piece by piece using JAXB's generated classes. You can check your progress by making test requests with TDRE0 to bitmarck's endpoint. You will receive (in nutzdaten) the result of the validation on their end. That result often contains detailed information on what is wrong.
+Using the CII schemas and bitmarck's test bill you can construct a bill in Java by recreating the test bill piece by piece using JAXB's generated classes. You can check your progress by making test requests with TDRE0 to bitmarck's endpoint. You will receive (in nutzdaten) the result of the validation on their end. That result often contains detailed information on what is wrong. There are DiGA-specific rules that will be evaluated in addition to CII and XRechnung rules, so it might take a few tries to get everything right even by using the method above.
 
 When the errors are in the CII rules, they will refer to which fields are wrong using codes. You can find out more about these codes and what they mean [here](https://github.com/ConnectingEurope/eInvoicing-EN16931/tree/master/cii/schematron). These schematron rules are (probably) actually the ones used by the bitmarck validator as well, so with some detective work you can find out exactly what is being evaluated here.
 
 If you send Bitmarck's own test bill ([here](https://github.com/bitmarck-service/validator-configuration-diga/blob/master/src/test/resources/dre0/xrechnung-2.0-richtig.xml)) using TDRE0 you will get a report saying (.. if you read it carefully) that the structure of the bill was validated but the DiGA code could not be found. Once you get the same response using your Java generated XML bill, you have succeeded in replicating a valid bill.
+
+Next: I have to figure out exactly what information is supposed to go where in the bill
