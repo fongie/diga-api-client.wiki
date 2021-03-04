@@ -23,3 +23,7 @@ When the errors are in the CII rules, they will refer to which fields are wrong 
 If you send Bitmarck's own test bill ([here](https://github.com/bitmarck-service/validator-configuration-diga/blob/master/src/test/resources/dre0/xrechnung-2.0-richtig.xml)) using TDRE0 you will get a report saying (.. if you read it carefully) that the structure of the bill was validated but the DiGA code could not be found. Once you get the same response using your Java generated XML bill, you have succeeded in replicating a valid bill.
 
 Next: I have to figure out exactly what information is supposed to go where in the bill
+
+## Field explanations
+
+- ExchangedDocument->TypeCode is 380 according to [this list](https://unece.org/fileadmin/DAM/trade/untdid/d17a/tred/tred1001.htm)
